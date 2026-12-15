@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>B2 URL Resigner</title>
+<link href="index.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<div class="logo">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" loading="lazy" alt="">
+</div>
+<div class="left">
+<span class="title">B2 URL Resigner</span>
+<span class="eyebrow">Inspect &amp; Validate B2 Presigned URLs</span>
+</div>
+<div class="status-row" id="status">
+<span class="dot"></span>
+</div>
+</header>
+
+<main>
+<div class="panel">
+<div class="row">
+<div class="input-wrap">
+<input id="input" type="text"
+       placeholder="Paste a B2 presigned URL…"
+       autocomplete="off" value="">
+<button type="button" class="load-btn">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </svg>
+  <span>Load</span>
+</button>
+</div>
+</div>
+<div id="tt-progress">
+<div class="tt-bar"><div class="tt-fill" style="width: 0%;"></div></div>
+<div class="tt-label">Paste a presigned B2 URL and press Load</div>
+</div>
+</div>
+
+<div class="panel media">
+<div id="mediaCards">
+<div id="tt-result" class="media-grid">
+<div class="media-card">
+<div class="media-preview">
+<div class="media-img">
+<img class="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" loading="lazy" alt="">
+</div>
+
+<div class="media-meta">
+<button type="button" id="validateBtn" class="validate-btn" disabled>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 6L9 17l-5-5"/>
+  </svg>
+  <span>Validate</span>
+</button>
+<button class="resign-btn" disabled title="Resign — coming soon">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+  </svg>
+  <span>Resign</span>
+</button>
+<button type="button" class="download-btn" disabled title="Available once resign is wired up">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+  <span>Download</span>
+</button>
+</div>
+</div>
+
+<div class="media-card-body">
+<div class="media-card-title">Parameters</div>
+<div class="params">
+<div class="param">
+  <div class="label">Bucket:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Object:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Region:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Service:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Key:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Version:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Algorithm:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Signed:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Expires In:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Expire:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+<div class="param">
+  <div class="label">Signature:</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+</div>
+
+<div class="spacer"></div>
+
+<div class="result-footer">
+  <div class="label">New URL</div>
+  <div class="value">—</div>
+  <button type="button" class="copy-btn" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+  </button>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<footer>Powered by: <a href="db.html" target="_blank">Jafer F.</a></footer>
+</div>
+
+<script src="validate.js"></script>
+<script src="validateClient.js"></script>
+<script src="resignClient.js"></script>
+
+</body>
+</html>
