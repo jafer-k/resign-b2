@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/resign.js": {
+      "maxDuration": 10
+    }
+  }
+}
